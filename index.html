@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devansh Vats — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --border: #1e1e2e;
+    --accent: #e8c547;
+    --accent2: #7c6dfa;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --card: #13131c;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.6;
+  }
+
+  .blob {
+    position: fixed; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(124,109,250,0.12) 0%, transparent 70%);
+    border-radius: 50%; top: -200px; right: -200px;
+    pointer-events: none;
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+  .blob2 {
+    position: fixed; width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(232,197,71,0.07) 0%, transparent 70%);
+    border-radius: 50%; bottom: -100px; left: -100px;
+    pointer-events: none;
+    animation: drift 16s ease-in-out infinite alternate-reverse;
+  }
+
+  @keyframes drift {
+    from { transform: translate(0,0) scale(1); }
+    to { transform: translate(40px,60px) scale(1.1); }
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'DM Mono',monospace; font-size: 0.85rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-family: 'DM Mono',monospace; font-size: 0.75rem; color: var(--muted); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 8rem 4rem 4rem; position: relative;
+  }
+  .hero-inner { max-width: 900px; }
+  .hero-tag { font-family: 'DM Mono',monospace; font-size: 0.75rem; color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.8s 0.2s forwards; }
+  .hero h1 { font-family: 'Playfair Display',serif; font-size: clamp(3.5rem,8vw,7rem); line-height: 1.05; font-weight: 700; margin-bottom: 1rem; opacity: 0; animation: fadeUp 0.8s 0.4s forwards; }
+  .hero h1 em { font-style: italic; color: var(--accent2); }
+  .hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 560px; margin-bottom: 3rem; opacity: 0; animation: fadeUp 0.8s 0.6s forwards; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s 0.8s forwards; }
+
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 2rem; font-family: 'DM Mono',monospace; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: all 0.2s; cursor: pointer; border: none; }
+  .btn-primary { background: var(--accent); color: #0a0a0f; font-weight: 500; }
+  .btn-primary:hover { background: #f5d55a; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(232,197,71,0.25); }
+  .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-outline:hover { border-color: var(--muted); transform: translateY(-2px); }
+
+  .hero-stats { position: absolute; right: 4rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 0.5rem; opacity: 0; animation: fadeIn 1s 1.2s forwards; }
+  .hero-stat { text-align: right; }
+  .hero-stat .num { font-family: 'Playfair Display',serif; font-size: 2.5rem; color: var(--accent); line-height: 1; }
+  .hero-stat .label { font-family: 'DM Mono',monospace; font-size: 0.65rem; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; }
+  .stat-divider { width: 1px; height: 40px; background: var(--border); margin-left: auto; }
+
+  @keyframes fadeUp { from { opacity:0; transform: translateY(24px); } to { opacity:1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+  section { padding: 6rem 4rem; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-family: 'DM Mono',monospace; font-size: 0.7rem; color: var(--accent); letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 1rem; }
+  .section-title { font-family: 'Playfair Display',serif; font-size: clamp(2rem,4vw,3rem); font-weight: 700; margin-bottom: 3rem; line-height: 1.15; }
+  .section-line { width: 60px; height: 1px; background: var(--accent); margin-bottom: 1rem; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text p { color: var(--muted); margin-bottom: 1rem; font-size: 0.95rem; }
+  .about-text p span { color: var(--text); }
+
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .skill-tag { font-family: 'DM Mono',monospace; font-size: 0.75rem; color: var(--text); background: var(--card); border: 1px solid var(--border); padding: 0.6rem 1rem; border-radius: 2px; display: flex; align-items: center; gap: 0.5rem; transition: border-color 0.2s; }
+  .skill-tag::before { content: '▸'; color: var(--accent); font-size: 0.6rem; }
+  .skill-tag:hover { border-color: var(--accent2); }
+
+  .hobbies-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+  .hobby-badge { font-family: 'DM Mono',monospace; font-size: 0.8rem; color: var(--text); background: var(--card); border: 1px solid var(--border); padding: 0.6rem 1.4rem; border-radius: 40px; display: flex; align-items: center; gap: 0.6rem; transition: border-color 0.2s; }
+  .hobby-badge:hover { border-color: var(--accent2); }
+
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before { content:''; position: absolute; left:0; top:0; bottom:0; width:1px; background: var(--border); }
+  .timeline-item { position: relative; margin-bottom: 3rem; padding-left: 2rem; }
+  .timeline-item::before { content:''; position: absolute; left:-2.35rem; top:0.4rem; width:8px; height:8px; background: var(--accent); border-radius:50%; box-shadow: 0 0 12px rgba(232,197,71,0.4); }
+  .timeline-date { font-family: 'DM Mono',monospace; font-size: 0.7rem; color: var(--accent2); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.4rem; }
+  .timeline-role { font-family: 'Playfair Display',serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.2rem; }
+  .timeline-company { font-family: 'DM Mono',monospace; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.75rem; }
+  .timeline-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.8; }
+  .timeline-desc li { margin-bottom: 0.4rem; list-style: none; padding-left: 1.2rem; position: relative; }
+  .timeline-desc li::before { content:'→'; position: absolute; left:0; color: var(--accent); font-size: 0.8rem; }
+
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 1.5rem; }
+  .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 4px; padding: 2rem; position: relative; overflow: hidden; transition: border-color 0.3s, transform 0.3s; }
+  .project-card::before { content:''; position: absolute; inset:0; background: linear-gradient(135deg,rgba(124,109,250,0.06) 0%,transparent 60%); opacity:0; transition: opacity 0.3s; }
+  .project-card:hover { border-color: var(--accent2); transform: translateY(-4px); }
+  .project-card:hover::before { opacity: 1; }
+  .project-num { font-family: 'Playfair Display',serif; font-size: 3rem; color: var(--border); position: absolute; top:1rem; right:1.5rem; font-weight:700; line-height:1; transition: color 0.3s; }
+  .project-card:hover .project-num { color: rgba(124,109,250,0.2); }
+  .project-tag { font-family: 'DM Mono',monospace; font-size: 0.65rem; color: var(--accent2); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.75rem; }
+  .project-title { font-family: 'Playfair Display',serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.75rem; }
+  .project-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tech-pill { font-family: 'DM Mono',monospace; font-size: 0.65rem; color: var(--muted); border: 1px solid var(--border); padding: 0.25rem 0.6rem; border-radius: 20px; }
+
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 1rem; }
+  .cert-card { background: var(--card); border: 1px solid var(--border); border-radius: 4px; padding: 1.5rem; display: flex; align-items: flex-start; gap: 1rem; transition: border-color 0.2s, transform 0.2s; }
+  .cert-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .cert-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .cert-title { font-family: 'DM Mono',monospace; font-size: 0.75rem; color: var(--text); line-height: 1.5; }
+
+  .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .contact-left p { font-size: 0.95rem; color: var(--muted); margin-bottom: 2rem; line-height: 1.8; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link { display: flex; align-items: center; gap: 1rem; font-family: 'DM Mono',monospace; font-size: 0.8rem; color: var(--text); text-decoration: none; padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: 2px; transition: all 0.2s; }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+  .contact-icon { font-size: 1rem; width: 1.5rem; text-align: center; }
+  .contact-big { font-family: 'Playfair Display',serif; font-size: clamp(2rem,5vw,4rem); font-weight: 700; line-height: 1.1; }
+  .contact-big em { font-style: italic; color: var(--accent); }
+
+  footer { border-top: 1px solid var(--border); padding: 2rem 4rem; display: flex; align-items: center; justify-content: space-between; }
+  .footer-text { font-family: 'DM Mono',monospace; font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em; }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .hero-stats { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid, .contact-wrap { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="blob"></div>
+<div class="blob2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Devansh.dev</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">⟡ Open to Internships &amp; Opportunities · B.Tech CSE 2027</div>
+    <h1>Devansh<br><em>Vats.</em></h1>
+    <p class="hero-sub">Engineering student at Chandigarh University. Passionate about Machine Learning, Data Structures &amp; Algorithms, and building solutions that create real-world impact.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="num">3+</div>
+      <div class="label">Certifications</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="hero-stat">
+      <div class="num">ML</div>
+      <div class="label">Specialized</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="hero-stat">
+      <div class="num">AWS</div>
+      <div class="label">Cloud Hosted</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <div class="section-label">01 — About Me</div>
+    <div class="section-line"></div>
+    <h2 class="section-title">Who I Am</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Hello! I'm <span>Devansh Vats</span>, a B.Tech Computer Science student at <span>Chandigarh University</span> (Class of 2027), originally from <span>Muzaffarnagar, Uttar Pradesh</span>.</p>
+        <p>I'm a driven and innovative engineer with hands-on experience building impactful projects. My core strengths lie in <span>Machine Learning</span>, <span>Data Structures &amp; Algorithms</span>, and solving complex real-world problems using <span>C++</span> and <span>Python</span>.</p>
+        <p>Beyond technical skills, I bring strong <span>management and communication abilities</span> that make me an effective collaborator in team environments.</p>
+        <div class="hobbies-row">
+          <div class="hobby-badge">🧘 Meditation</div>
+          <div class="hobby-badge">✈️ Travelling</div>
+          <div class="hobby-badge">🎮 Gaming</div>
+        </div>
+      </div>
+      <div>
+        <p style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--accent);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1rem;">Technical Skills</p>
+        <div class="skills-grid">
+          <div class="skill-tag">C / C++</div>
+          <div class="skill-tag">Python</div>
+          <div class="skill-tag">SQL / MySQL</div>
+          <div class="skill-tag">Machine Learning</div>
+          <div class="skill-tag">Data Structures</div>
+          <div class="skill-tag">Apache Server</div>
+          <div class="skill-tag">VS Code</div>
+          <div class="skill-tag">AWS EC2</div>
+        </div>
+        <p style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--accent);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1rem;margin-top:2rem;">Soft Skills</p>
+        <div class="skills-grid">
+          <div class="skill-tag">Teamwork</div>
+          <div class="skill-tag">Management</div>
+          <div class="skill-tag">Communication</div>
+          <div class="skill-tag">Problem Solving</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION & EXPERIENCE -->
+<section id="education" style="background:var(--surface);max-width:100%;padding:6rem 0;">
+  <div style="max-width:1100px;margin:0 auto;padding:0 4rem;" class="reveal">
+    <div class="section-label">02 — Education &amp; Experience</div>
+    <div class="section-line"></div>
+    <h2 class="section-title">My Journey</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-date">Aug 2023 — June 2027</div>
+        <div class="timeline-role">B.Tech — Computer Science &amp; Engineering</div>
+        <div class="timeline-company">Chandigarh University, Chandigarh, India</div>
+        <ul class="timeline-desc">
+          <li>Studying core subjects: Data Structures &amp; Algorithms, DBMS, OOP, Python, C++</li>
+          <li>Built a Machine Learning project on Crop Prediction using Random Forest Classifier</li>
+          <li>Earned certifications in AI &amp; Data Science and Machine Learning</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">June 2024</div>
+        <div class="timeline-role">Social Internship</div>
+        <div class="timeline-company">Chandigarh University, Chandigarh</div>
+        <ul class="timeline-desc">
+          <li>Visited NGOs and assisted elderly people; participated in tree-planting drives</li>
+          <li>Conducted field research in villages to understand traditional farming practices and farmers' lives</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">2023</div>
+        <div class="timeline-role">CBSE Class XII</div>
+        <div class="timeline-company">SD Public School, Muzaffarnagar, India</div>
+        <ul class="timeline-desc">
+          <li>Completed higher secondary education with a strong academic foundation</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal">
+    <div class="section-label">03 — Projects</div>
+    <div class="section-line"></div>
+    <h2 class="section-title">Things I've Built</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-num">01</div>
+        <div class="project-tag">Machine Learning · March 2024</div>
+        <div class="project-title">Crop Prediction using Random Forest</div>
+        <p class="project-desc">Developed a Random Forest–based ML model to predict suitable crops using environmental factors like soil type, temperature, rainfall, and humidity. Processed large datasets and engineered key features to boost model accuracy — enabling data-driven and sustainable agricultural planning.</p>
+        <div class="project-tech">
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">Machine Learning</span>
+          <span class="tech-pill">Random Forest</span>
+          <span class="tech-pill">Feature Engineering</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">02</div>
+        <div class="project-tag">Cloud Deployment · 2025</div>
+        <div class="project-title">Portfolio Website on AWS EC2</div>
+        <p class="project-desc">Deployed this personal portfolio on an AWS EC2 t3.micro instance running Ubuntu. Configured Nginx as the web server, set up security groups, and published the site via a public IPv4 address — hands-on experience with cloud infrastructure end to end.</p>
+        <div class="project-tech">
+          <span class="tech-pill">AWS EC2</span>
+          <span class="tech-pill">Nginx</span>
+          <span class="tech-pill">Ubuntu Linux</span>
+          <span class="tech-pill">HTML / CSS</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" style="background:var(--surface);max-width:100%;padding:6rem 0;">
+  <div style="max-width:1100px;margin:0 auto;padding:0 4rem;" class="reveal">
+    <div class="section-label">04 — Certifications &amp; Coursework</div>
+    <div class="section-line"></div>
+    <h2 class="section-title">What I've Earned</h2>
+
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-icon">🤖</div>
+        <div class="cert-title">AI and Data Science</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">💻</div>
+        <div class="cert-title">Programming in C++</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🧠</div>
+        <div class="cert-title">Machine Learning</div>
+      </div>
+    </div>
+
+    <p style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--accent);letter-spacing:0.2em;text-transform:uppercase;margin:2.5rem 0 1rem;">Coursework Highlights</p>
+    <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+      <span class="skill-tag">Data Structures &amp; Algorithms</span>
+      <span class="skill-tag">Database Management (DBMS)</span>
+      <span class="skill-tag">OOP Concepts</span>
+      <span class="skill-tag">Python Programming</span>
+      <span class="skill-tag">C++ Programming</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <div class="section-label">05 — Contact</div>
+    <div class="section-line"></div>
+    <div class="contact-wrap">
+      <div class="contact-left">
+        <h2 class="section-title" style="margin-bottom:1rem;">Let's Connect &amp;<br><em style="font-style:italic;color:var(--accent)">Collaborate.</em></h2>
+        <p>I'm actively looking for internship opportunities and collaborative projects. Whether you have a role, a project idea, or just want to talk tech — my inbox is always open.</p>
+        <div class="contact-links">
+          <a href="mailto:dvats0830@gmail.com" class="contact-link">
+            <span class="contact-icon">✉</span> dvats0830@gmail.com
+          </a>
+          <a href="tel:+916398868689" class="contact-link">
+            <span class="contact-icon">📞</span> +91-6398868689
+          </a>
+          <a href="https://linkedin.com/in/devanshvats" class="contact-link" target="_blank">
+            <span class="contact-icon">in</span> LinkedIn Profile
+          </a>
+          <a href="https://github.com/devanshvats" class="contact-link" target="_blank">
+            <span class="contact-icon">⌥</span> GitHub Profile
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="contact-big">Ready to build something <em>great?</em></div>
+        <p style="font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--muted);margin-top:2rem;line-height:2;">
+          📍 Muzaffarnagar, UP, India<br>
+          🎓 Chandigarh University · CSE · 2027<br>
+          ☁️ Hosted on AWS EC2
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-text">© 2026 Devansh Vats — All rights reserved.</span>
+  <span class="footer-text">Hosted on AWS EC2 · Muzaffarnagar, IN</span>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
